@@ -5,7 +5,21 @@ import User from './models/User.js';
 import Product from './models/Product.js';
 import Order from './models/Order.js';
 
-const img = (seed) => `https://picsum.photos/seed/${seed}/800/800`;
+const ICONS = {
+  'aero-headphones': ['🎧', '#DDE3FF'], 'pulse-watch': ['⌚', '#DDE3FF'],
+  'orbit-speaker': ['🔊', '#DDE3FF'], 'nimbus-stand': ['💻', '#DDE3FF'],
+  'fieldline-pack': ['🎒', '#FFE9B8'], 'harbor-sweat': ['🧥', '#FFE9B8'],
+  'stride-sneakers': ['👟', '#FFE9B8'], 'linen-shirt': ['👕', '#FFE9B8'],
+  'ember-mugs': ['☕', '#DDF1E7'], 'kiln-lamp': ['💡', '#DDF1E7'],
+  'woven-throw': ['🛋️', '#DDF1E7'], 'iron-skillet': ['🍳', '#FADDD6'],
+  'pour-over': ['🫖', '#FADDD6'], 'trail-yoga': ['🧘', '#D9EEF7'],
+  'summit-bottle': ['💧', '#D9EEF7'], 'grip-dumbbells': ['🏋️', '#D9EEF7'],
+};
+const img = (seed) => {
+  const [icon, bg] = ICONS[seed];
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800"><rect width="800" height="800" fill="${bg}"/><circle cx="400" cy="400" r="270" fill="#fff" fill-opacity="0.6"/><text x="400" y="400" font-size="260" text-anchor="middle" dominant-baseline="central">${icon}</text></svg>`;
+  return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+};
 
 const products = [
   ['Aero Wireless Headphones', 'Over-ear Bluetooth headphones with active noise cancellation and 40-hour battery life.', 129.99, 'Electronics', 'aero-headphones', 25],
