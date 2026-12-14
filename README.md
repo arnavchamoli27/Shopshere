@@ -1,6 +1,7 @@
 # ShopSphere
 
 A full-stack e-commerce platform built with the MERN stack: customers browse and buy, admins manage products, inventory and orders.
+
 **Live Demo:** https://shopsphere-2158.onrender.com
 
 **Stack:** MongoDB · Express.js · React 18 (Vite) · Node.js · JWT · Tailwind CSS
